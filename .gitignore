@@ -1,0 +1,14 @@
+# For the standalone `interven-mcp-guard` repo.
+# (When this package is part of the AIF monorepo, the root .gitignore covers it.)
+
+node_modules/
+dist/
+*.log
+.env
+.env.local
+.DS_Store
+.vscode/
+.idea/
+coverage/
+*.tgz
+.npmrc

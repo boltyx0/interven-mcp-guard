@@ -1,0 +1,65 @@
+{
+  "name": "@interven/mcp-guard",
+  "version": "0.2.1",
+  "description": "Model Context Protocol (MCP) server that scans agent tool calls through Interven before they execute. Drop-in for Claude Desktop, Cursor, Cline, OpenAI Agents SDK, and any MCP-aware client.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "interven-mcp-guard": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:unit": "vitest run test/proxy.test.ts",
+    "test:integration": "npm run build && vitest run test/integration",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "interven",
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "ai-firewall",
+    "security",
+    "guardrails",
+    "claude",
+    "cursor",
+    "cline"
+  ],
+  "author": "Interven Security",
+  "homepage": "https://docs.intervensecurity.com/docs/integrations/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/boltyx0/interven-mcp-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/boltyx0/interven-mcp-guard/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.9"
+  }
+}
